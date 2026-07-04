@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GEMARI — Gerakan Remaja Mengenali Relasi Sehat dan Setara</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --yellow:#FFC933;
+    --yellow-deep:#F2A900;
+    --yellow-soft:#FFF3D6;
+    --blue-dark:#0F2E63;
+    --blue-mid:#1E5FBF;
+    --blue-light:#8FD3FF;
+    --blue-pale:#EAF6FF;
+    --white:#FFFFFF;
+    --paper:#FFFDF6;
+    --ink:#16233D;
+    --ink-soft:#526080;
+    --coral:#FF6B6B;
+    --success:#1FA97A;
+    --ring-bg:#E7EEF8;
+    --radius:22px;
+    --shadow-soft:0 10px 30px -12px rgba(15,46,99,0.18);
+    --shadow-card:0 6px 20px -8px rgba(15,46,99,0.15);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Plus Jakarta Sans',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{font-family:'Baloo 2',sans-serif; margin:0;}
+  .num,.stat{font-family:'Space Grotesk',sans-serif;}
+  img,svg{display:block;}
+  button{font-family:inherit; cursor:pointer;}
+  a{color:inherit;}
+  ::selection{background:var(--yellow); color:var(--blue-dark);}
+
+  /* ---------- layout shell ---------- */
+  .app{min-height:100vh; display:flex; flex-direction:column;}
+  header.topbar{
+    position:sticky; top:0; z-index:50;
+    background:rgba(255,253,246,0.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid #EFE6C8;
+  }
+  .topbar-inner{
+    max-width:1180px; margin:0 auto; padding:14px 24px;
+    display:flex; align-items:center; gap:18px;
+  }
+  .brand{display:flex; align-items:center; gap:10px; flex-shrink:0;}
+  .brand-mark{
+    width:42px; height:42px; border-radius:14px;
+    background:linear-gradient(145deg,var(--yellow),var(--yellow-deep));
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:var(--shadow-card);
+    position:relative;
+  }
+  .brand-mark svg{width:24px; height:24px; stroke:var(--blue-dark);}
+  .brand-text .display{font-size:20px; color:var(--blue-dark); letter-spacing:0.5px;}
+  .brand-text small{font-size:10.5px; color:var(--ink-soft); font-weight:600;}
+  nav.pillnav{
+    display:flex; gap:6px; overflow-x:auto; scrollbar-width:none;
+    flex:1;
+  }
+  nav.pillnav::-webkit-scrollbar{display:none;}
+  nav.pillnav button{
+    white-space:nowrap; border:none; background:transparent;
+    padding:9px 14px; border-radius:100px; font-size:13.5px; font-weight:600;
+    color:var(--ink-soft); transition:.2s;
+  }
+  nav.pillnav button:hover{background:var(--blue-pale); color:var(--blue-dark);}
+  nav.pillnav button.active{background:var(--blue-dark); color:var(--white);}
+  .school-badge{
+    display:flex; align-items:center; gap:8px; flex-shrink:0;
+    padding:6px 10px 6px 6px; border-radius:100px; background:var(--blue-pale);
+    border:1px solid #D7EBFF;
+  }
+  .school-badge .dot{width:26px;height:26px;border-radius:50%;background:var(--blue-mid);display:flex;align-items:center;justify-content:center;}
+  .school-badge .dot svg{width:14px;height:14px;stroke:#fff;}
+  .school-badge span{font-size:11px; font-weight:700; color:var(--blue-dark); line-height:1.2;}
+  .menu-toggle{display:none; border:none; background:var(--blue-pale); border-radius:10px; padding:8px;}
+  .menu-toggle svg{width:20px;height:20px;stroke:var(--blue-dark);}
+
+  main{flex:1; max-width:1180px; margin:0 auto; width:100%; padding:0 24px;}
+  .page{display:none; animation:fadein .45s ease;}
+  .page.active{display:block;}
+  @keyframes fadein{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);}}
+
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:6px;
+    font-size:12.5px; font-weight:700; color:var(--blue-mid);
+    background:var(--blue-pale); padding:6px 14px; border-radius:100px;
+    margin-bottom:16px; letter-spacing:.3px;
+  }
+  .eyebrow svg{width:14px; height:14px; stroke:var(--blue-mid);}
+  .section-head{max-width:640px; margin-bottom:36px;}
+  .section-head h2{font-size:clamp(26px,4vw,36px); color:var(--blue-dark); line-height:1.15;}
+  .section-head p{color:var(--ink-soft); font-size:15.5px; margin-top:10px; line-height:1.6;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding:56px 0 40px; display:grid; grid-template-columns:1.1fr 0.9fr; gap:40px; align-items:center;
+  }
+  .hero-credit{
+    font-size:12.5px; font-weight:700; color:var(--blue-mid); background:var(--blue-pale);
+    display:inline-flex; align-items:center; gap:8px; padding:7px 14px 7px 7px; border-radius:100px; margin-bottom:20px;
+  }
+  .hero-credit .avatar{width:22px;height:22px;border-radius:50%;background:var(--yellow); display:flex;align-items:center;justify-content:center;}
+  .hero-credit .avatar svg{width:12px;height:12px;stroke:var(--blue-dark);}
+  .hero h1.display{font-size:clamp(40px,6.4vw,64px); color:var(--blue-dark); line-height:1.02; letter-spacing:.5px;}
+  .hero h1.display span{color:var(--yellow-deep); -webkit-text-stroke:1.4px var(--blue-dark);}
+  .hero .subjudul{font-size:17px; font-weight:700; color:var(--blue-mid); margin-top:14px;}
+  .hero .tagline{
+    font-family:'Baloo 2',sans-serif; font-size:20px; color:var(--ink); margin-top:10px;
+    border-left:4px solid var(--yellow); padding-left:14px;
+  }
+  .hero p.desc{color:var(--ink-soft); font-size:15.5px; line-height:1.7; margin-top:18px; max-width:520px;}
+  .hero-actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:26px;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px; border:none; border-radius:100px;
+    padding:13px 22px; font-weight:700; font-size:14.5px; transition:.2s; text-decoration:none;
+  }
+  .btn svg{width:16px; height:16px;}
+  .btn-primary{background:var(--blue-dark); color:var(--white); box-shadow:0 10px 22px -8px rgba(15,46,99,0.45);}
+  .btn-primary:hover{transform:translateY(-2px); background:#0c2550;}
+  .btn-secondary{background:var(--yellow); color:var(--blue-dark); box-shadow:0 10px 22px -10px rgba(242,169,0,0.55);}
+  .btn-secondary:hover{transform:translateY(-2px); background:var(--yellow-deep);}
+  .btn-ghost{background:var(--white); color:var(--blue-dark); border:1.5px solid #DCE7F7;}
+  .btn-ghost:hover{border-color:var(--blue-mid);}
+
+  /* compass illustration - signature element */
+  .compass-wrap{position:relative; aspect-ratio:1/1; max-width:420px; margin:0 auto; width:100%;}
+  .compass-ring{position:absolute; inset:0; border-radius:50%; border:2px dashed #CFE6FF; animation:spin 40s linear infinite;}
+  .compass-ring.r2{inset:34px; border-color:#FBE2A0; animation-duration:55s; animation-direction:reverse;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .compass-core{
+    position:absolute; inset:70px; border-radius:50%;
+    background:radial-gradient(circle at 32% 28%, #ffffff, var(--blue-pale) 60%, var(--blue-light) 130%);
+    display:flex; align-items:center; justify-content:center; box-shadow:var(--shadow-soft);
+    border:6px solid var(--white);
+  }
+  .compass-core svg{width:52%; height:52%; stroke:var(--blue-dark);}
+  .compass-node{
+    position:absolute; width:74px; height:74px; border-radius:20px; background:var(--white);
+    box-shadow:var(--shadow-card); display:flex; align-items:center; justify-content:center; flex-direction:column; gap:3px;
+    border:1px solid #EFF4FB;
+  }
+  .compass-node svg{width:22px;height:22px;stroke:var(--blue-mid);}
+  .compass-node span{font-size:9px; font-weight:700; color:var(--ink-soft);}
+  .compass-node.n1{top:-6px; left:50%; transform:translateX(-50%);}
+  .compass-node.n2{bottom:8%; left:-10px;}
+  .compass-node.n3{bottom:8%; right:-10px;}
+  .compass-node.n4{top:38%; right:-16px;}
+
+  .stat-row{display:flex; gap:22px; margin-top:32px; flex-wrap:wrap;}
+  .stat-row .stat{font-size:26px; color:var(--blue-dark); font-weight:700;}
+  .stat-row .lbl{font-size:12px; color:var(--ink-soft); font-weight:600; max-width:120px;}
+
+  /* ---------- generic cards / grids ---------- */
+  .grid{display:grid; gap:18px;}
+  .grid-2{grid-template-columns:repeat(2,1fr);}
+  .grid-3{grid-template-columns:repeat(3,1fr);}
+  .grid-4{grid-template-columns:repeat(4,1fr);}
+  .card{
+    background:var(--white); border-radius:var(--radius); padding:22px;
+    border:1px solid #F0E9CE; box-shadow:var(--shadow-card);
+  }
+  .card.blue{background:var(--blue-pale); border-color:#D7EBFF;}
+  .icon-badge{
+    width:46px; height:46px; border-radius:14px; display:flex; align-items:center; justify-content:center; margin-bottom:14px;
+  }
+  .icon-badge svg{width:22px;height:22px;}
+  .icon-badge.yellow{background:var(--yellow-soft);} .icon-badge.yellow svg{stroke:var(--yellow-deep);}
+  .icon-badge.blue{background:var(--blue-pale);} .icon-badge.blue svg{stroke:var(--blue-mid);}
+  .icon-badge.navy{background:#EAF0FB;} .icon-badge.navy svg{stroke:var(--blue-dark);}
+  .icon-badge.coral{background:#FFE9E9;} .icon-badge.coral svg{stroke:var(--coral);}
+  .icon-badge.green{background:#E6F7EF;} .icon-badge.green svg{stroke:var(--success);}
+
+  section.block{padding:56px 0; border-top:1px solid #F1E9CC;}
+  section.block:first-of-type{border-top:none;}
+
+  /* ---------- quiz ---------- */
+  .quiz-shell{background:var(--white); border-radius:28px; padding:30px; box-shadow:var(--shadow-soft); border:1px solid #F0E9CE;}
+  .quiz-progress{height:8px; border-radius:100px; background:var(--ring-bg); overflow:hidden; margin-bottom:26px;}
+  .quiz-progress i{display:block; height:100%; background:linear-gradient(90deg,var(--yellow),var(--blue-mid)); border-radius:100px; transition:.3s;}
+  .q-item{padding:20px 0; border-bottom:1px solid #F1F3F8;}
+  .q-item:last-child{border-bottom:none;}
+  .q-item .q-num{font-family:'Space Grotesk'; font-weight:700; color:var(--blue-mid); font-size:13px;}
+  .q-item p{font-size:16px; font-weight:600; margin-top:6px; color:var(--ink);}
+  .opt-row{display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;}
+  .opt-row label{
+    flex:1; min-width:110px; text-align:center; border:1.6px solid #E3EAF5; border-radius:14px; padding:11px 8px;
+    font-size:13.5px; font-weight:700; color:var(--ink-soft); transition:.15s; position:relative;
+  }
+  .opt-row input{position:absolute; opacity:0; pointer-events:none;}
+  .opt-row label:hover{border-color:var(--blue-mid);}
+  .opt-row input:checked + label,
+  .opt-row label.checked{background:var(--blue-dark); border-color:var(--blue-dark); color:var(--white);}
+  .quiz-footer{display:flex; justify-content:space-between; align-items:center; margin-top:26px; gap:14px; flex-wrap:wrap;}
+  .quiz-hint{font-size:13px; color:var(--ink-soft);}
+
+  /* ---------- hasil / dashboard ---------- */
+  .result-hero{
+    display:grid; grid-template-columns:260px 1fr; gap:30px; align-items:center;
+    background:linear-gradient(135deg,var(--blue-dark),#173a7a);
+    border-radius:28px; padding:34px; color:#fff; margin-bottom:30px; box-shadow:var(--shadow-soft);
+  }
+  .donut-wrap{position:relative; width:220px; height:220px; margin:0 auto;}
+  .donut-wrap svg{width:100%; height:100%; transform:rotate(-90deg);}
+  .donut-wrap .bg{stroke:rgba(255,255,255,0.18);}
+  .donut-wrap .fg{stroke:var(--yellow); stroke-linecap:round; transition:stroke-dashoffset 1s ease;}
+  .donut-center{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;}
+  .donut-center .num{font-size:38px; font-weight:700;}
+  .donut-center span{font-size:11.5px; font-weight:600; opacity:.85;}
+  .result-hero h3{font-size:22px; margin-bottom:8px;}
+  .result-hero p{font-size:14.5px; opacity:.9; line-height:1.6; max-width:520px;}
+  .result-tag{display:inline-block; margin-top:14px; background:rgba(255,255,255,.14); padding:6px 14px; border-radius:100px; font-size:12.5px; font-weight:700;}
+
+  .cat-card{background:var(--white); border-radius:18px; padding:18px; border:1px solid #F0E9CE; box-shadow:var(--shadow-card);}
+  .cat-card .top{display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;}
+  .cat-card .top strong{font-size:13.5px; color:var(--ink);}
+  .cat-card .top .num{font-size:14px; color:var(--blue-mid); font-weight:700;}
+  .bar{height:9px; border-radius:100px; background:var(--ring-bg); overflow:hidden;}
+  .bar i{display:block; height:100%; border-radius:100px; background:linear-gradient(90deg,var(--blue-light),var(--blue-mid)); transition:width 1s ease;}
+
+  /* ---------- vs table ---------- */
+  .vs-table{display:flex; flex-direction:column; gap:12px;}
+  .vs-row{display:grid; grid-template-columns:1fr 60px 1fr; gap:12px; align-items:stretch;}
+  .vs-cell{border-radius:16px; padding:16px 18px; font-weight:700; font-size:14.5px; display:flex; align-items:center; gap:10px;}
+  .vs-cell.good{background:#E9F8F0; color:#0E7A52; border:1px solid #CFEFDD;}
+  .vs-cell.bad{background:#FFEDED; color:#C43D3D; border:1px solid #FBD6D6;}
+  .vs-mid{display:flex; align-items:center; justify-content:center;}
+  .vs-badge{width:38px;height:38px;border-radius:50%; background:var(--yellow); display:flex; align-items:center; justify-content:center; font-weight:800; color:var(--blue-dark); font-size:11px;}
+  .vs-cell svg{width:18px; height:18px; flex-shrink:0;}
+
+  /* ---------- red flag cards ---------- */
+  .flag-card{border-radius:20px; padding:22px; background:var(--white); border:1px solid #F0E9CE; box-shadow:var(--shadow-card);}
+  .flag-card h4{font-size:16px; margin:4px 0 8px; color:var(--ink);}
+  .flag-card p{font-size:13.5px; color:var(--ink-soft); line-height:1.6; margin:0 0 10px;}
+  .flag-impact{font-size:12px; font-weight:700; color:var(--coral); background:#FFF1F1; display:inline-block; padding:5px 10px; border-radius:8px;}
+
+  /* ---------- akademi ---------- */
+  .mod-card{display:flex; gap:16px; background:var(--white); border-radius:18px; padding:18px; border:1px solid #F0E9CE; box-shadow:var(--shadow-card); align-items:flex-start;}
+  .mod-num{font-family:'Space Grotesk'; font-weight:700; font-size:22px; color:var(--yellow-deep); flex-shrink:0; width:34px;}
+  .mod-card h4{font-size:15.5px; margin-bottom:5px; color:var(--ink);}
+  .mod-card p{font-size:13px; color:var(--ink-soft); line-height:1.5; margin:0;}
+
+  /* ---------- tantangan / gamifikasi ---------- */
+  .gami-top{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:26px;}
+  .gami-stat{background:var(--white); border-radius:18px; padding:18px; text-align:center; border:1px solid #F0E9CE; box-shadow:var(--shadow-card);}
+  .gami-stat .num{font-size:26px; color:var(--blue-dark);}
+  .gami-stat .lbl{font-size:12px; color:var(--ink-soft); font-weight:600; margin-top:2px;}
+  .mission{display:flex; align-items:center; gap:14px; background:var(--white); border-radius:16px; padding:14px 16px; border:1px solid #F0E9CE; margin-bottom:10px;}
+  .mission.done{background:#F2FBF6; border-color:#CFEFDD;}
+  .m-check{width:26px; height:26px; border-radius:8px; border:2px solid #D6DEEA; flex-shrink:0; display:flex; align-items:center; justify-content:center; transition:.15s;}
+  .mission.done .m-check{background:var(--success); border-color:var(--success);}
+  .m-check svg{width:14px; height:14px; stroke:#fff; opacity:0;}
+  .mission.done .m-check svg{opacity:1;}
+  .mission .m-text{flex:1;}
+  .mission .m-text strong{font-size:14px; color:var(--ink); display:block;}
+  .mission .m-text span{font-size:12px; color:var(--ink-soft);}
+  .m-pts{font-size:12px; font-weight:700; color:var(--yellow-deep); background:var(--yellow-soft); padding:5px 10px; border-radius:8px; flex-shrink:0;}
+
+  /* ---------- roadmap ---------- */
+  .roadmap{position:relative; padding-left:34px;}
+  .roadmap::before{content:''; position:absolute; left:13px; top:6px; bottom:6px; width:2px; background:repeating-linear-gradient(180deg,var(--blue-light) 0 6px,transparent 6px 12px);}
+  .road-step{position:relative; padding-bottom:26px;}
+  .road-step:last-child{padding-bottom:0;}
+  .road-step::before{content:attr(data-n); position:absolute; left:-34px; top:0; width:28px; height:28px; border-radius:50%; background:var(--blue-dark); color:#fff; font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk';}
+  .road-step h4{font-size:15px; color:var(--ink); margin-bottom:4px;}
+  .road-step p{font-size:13.5px; color:var(--ink-soft); margin:0; line-height:1.5;}
+
+  /* ---------- tentang ---------- */
+  .about-hero{background:linear-gradient(135deg,var(--yellow-soft),#fff); border-radius:26px; padding:32px; border:1px solid #F3E7BE;}
+  .vm-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:24px;}
+  .vm-card{background:var(--white); border-radius:18px; padding:20px; border:1px solid #F0E9CE;}
+  .vm-card h4{color:var(--blue-dark); font-size:15px; margin-bottom:10px;}
+  .vm-card ul{margin:0; padding-left:18px; color:var(--ink-soft); font-size:13.5px; line-height:1.8;}
+  .dev-card{margin-top:24px; display:flex; align-items:center; gap:16px; background:var(--blue-dark); border-radius:20px; padding:20px 24px; color:#fff;}
+  .dev-card .dot{width:50px;height:50px;border-radius:14px; background:var(--yellow); display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+  .dev-card .dot svg{width:26px;height:26px;stroke:var(--blue-dark);}
+  .dev-card strong{font-size:15px; display:block;}
+  .dev-card p{margin:4px 0 0; font-size:13px; opacity:.85; line-height:1.6;}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--blue-dark); color:#fff; margin-top:60px;}
+  .footer-inner{max-width:1180px; margin:0 auto; padding:40px 24px 26px; display:flex; justify-content:space-between; gap:30px; flex-wrap:wrap;}
+  .footer-brand .display{font-size:20px;}
+  .footer-brand p{font-size:13px; opacity:.75; margin-top:8px; max-width:320px; line-height:1.6;}
+  .footer-cols{display:flex; gap:50px; flex-wrap:wrap;}
+  .footer-col strong{font-size:13px; display:block; margin-bottom:10px; opacity:.9;}
+  .footer-col button{display:block; background:none; border:none; color:rgba(255,255,255,.7); font-size:13px; padding:4px 0; text-align:left;}
+  .footer-col button:hover{color:var(--yellow);}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,.14); text-align:center; padding:16px; font-size:12px; opacity:.7;}
+
+  .reveal{opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.show{opacity:1; transform:translateY(0);}
+
+  @media(max-width:900px){
+    .hero{grid-template-columns:1fr;}
+    .hero-visual{order:-1;}
+    .grid-4{grid-template-columns:repeat(2,1fr);}
+    .grid-3{grid-template-columns:repeat(2,1fr);}
+    .result-hero{grid-template-columns:1fr; text-align:center;}
+    .gami-top{grid-template-columns:1fr;}
+  }
+  @media(max-width:640px){
+    nav.pillnav{display:none; position:absolute; top:64px; left:0; right:0; background:var(--paper); flex-direction:column; padding:12px; border-bottom:1px solid #EFE6C8; box-shadow:var(--shadow-card);}
+    nav.pillnav.open{display:flex;}
+    nav.pillnav button{text-align:left; width:100%;}
+    .menu-toggle{display:block;}
+    .school-badge span{display:none;}
+    .grid-2,.grid-3,.grid-4{grid-template-columns:1fr;}
+    .vs-row{grid-template-columns:1fr; text-align:center;}
+    .vs-mid{transform:rotate(90deg);}
+    .vm-grid{grid-template-columns:1fr;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ICON SPRITE -->
+<svg style="display:none">
+  <symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="15,9 13,13 9,15 11,11"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20c-4-3-9-6.5-9-11.2A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 9 2.8C21 13.5 16 17 12 20Z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 5-3 8-7 9-4-1-7-4-7-9V6l7-3Z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6"/><circle cx="18" cy="8" r="2.4"/><path d="M22 20c0-2.7-1.8-4.6-4-5.4"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4V5Z"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 7h14M5 7l-3 6a3 3 0 0 0 6 0l-3-6Zm14 0l-3 6a3 3 0 0 0 6 0l-3-6Z"/></symbol>
+  <symbol id="i-brain" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 5 1V5a3 3 0 0 0-2-1Zm6 0a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-5 1V5a3 3 0 0 1 2-1Z"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v18"/><path d="M5 4h13l-3 4 3 4H5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z"/><path d="M20 19H6.5A2.5 2.5 0 0 0 4 21.5"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="0.8" fill="currentColor"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4,12 9,18 20,6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="14,6 20,12 14,18"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linejoin="round"><polygon points="12,2 15,9 22,9.5 16.5,14 18.5,21 12,17 5.5,21 7.5,14 2,9.5 9,9"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20L12 3Z"/><line x1="12" y1="10" x2="12" y2="14"/><line x1="12" y1="17" x2="12" y2="17.1"/></symbol>
+  <symbol id="i-life" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.6"/><line x1="5.1" y1="5.1" x2="9" y2="9"/><line x1="15" y1="15" x2="18.9" y2="18.9"/><line x1="18.9" y1="5.1" x2="15" y2="9"/><line x1="9" y1="15" x2="5.1" y2="18.9"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></symbol>
+  <symbol id="i-school" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></symbol>
+  <symbol id="i-compass2" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="4" x2="12" y2="6.4"/><line x1="12" y1="17.6" x2="12" y2="20"/><line x1="4" y1="12" x2="6.4" y2="12"/><line x1="17.6" y1="12" x2="20" y2="12"/></symbol>
+</svg>
+
+<div class="app">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark"><svg><use href="#i-compass"/></svg></div>
+        <div class="brand-text">
+          <div class="display">GEMARI</div>
+          <small>Relasi Sehat &amp; Setara</small>
+        </div>
+      </div>
+      <nav class="pillnav" id="pillnav">
+        <button data-page="beranda" class="active">Beranda</button>
+        <button data-page="cek">Cek Relasimu</button>
+        <button data-page="hasil">Hasil Analisis</button>
+        <button data-page="beda">Perhatian vs Pengendalian</button>
+        <button data-page="redflag">Red Flag</button>
+        <button data-page="akademi">Akademi</button>
+        <button data-page="tantangan">Tantangan</button>
+        <button data-page="solusi">Solusi</button>
+        <button data-page="tentang">Tentang</button>
+      </nav>
+      <div class="school-badge">
+        <div class="dot"><svg><use href="#i-school"/></svg></div>
+        <span>PMR WIRA<br>SMAN 2 Magelang</span>
+      </div>
+      <button class="menu-toggle" id="menuToggle"><svg><use href="#i-menu"/></svg></button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ================= HALAMAN 1 - BERANDA ================= -->
+    <section class="page active" id="page-beranda">
+      <div class="hero">
+        <div class="hero-copy">
+          <div class="hero-credit">
+            <span class="avatar"><svg style="width:12px;height:12px;stroke:var(--blue-dark)"><use href="#i-school"/></svg></span>
+            Dipersembahkan oleh PMR WIRA SMA Negeri 2 Magelang
+          </div>
+          <h1 class="display">GEMARI<br><span>Kenali Batasannya.</span></h1>
+          <div class="subjudul">Gerakan Remaja Mengenali Relasi Sehat dan Setara</div>
+          <div class="tagline">"Kenali Batasannya, Bangun Relasinya."</div>
+          <p class="desc">GEMARI merupakan platform edukasi interaktif yang membantu remaja mengenali hubungan yang sehat, memahami kesetaraan gender, serta membedakan perhatian yang sehat dengan perilaku pengendalian yang dapat merugikan diri sendiri maupun orang lain.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="showPage('cek')"><svg><use href="#i-compass"/></svg>Mulai Sekarang</button>
+            <button class="btn btn-secondary" onclick="showPage('cek')"><svg><use href="#i-target"/></svg>Cek Relasimu</button>
+            <button class="btn btn-ghost" onclick="showPage('akademi')"><svg><use href="#i-book"/></svg>Pelajari Relasi Sehat</button>
+          </div>
+          <div class="stat-row">
+            <div><div class="stat">10</div><div class="lbl">Pertanyaan refleksi cepat</div></div>
+            <div><div class="stat">6</div><div class="lbl">Modul Akademi GEMARI</div></div>
+            <div><div class="stat">7</div><div class="lbl">Misi relasi sehat</div></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="compass-wrap">
+            <div class="compass-ring"></div>
+            <div class="compass-ring r2"></div>
+            <div class="compass-core"><svg><use href="#i-heart"/></svg></div>
+            <div class="compass-node n1"><svg><use href="#i-users"/></svg><span>Setara</span></div>
+            <div class="compass-node n2"><svg><use href="#i-shield"/></svg><span>Aman</span></div>
+            <div class="compass-node n3"><svg><use href="#i-chat"/></svg><span>Terbuka</span></div>
+            <div class="compass-node n4"><svg><use href="#i-scale"/></svg><span>Adil</span></div>
+          </div>
+        </div>
+      </div>
+
+      <section class="block reveal">
+        <div class="section-head">
+          <span class="eyebrow"><svg><use href="#i-sparkle"/></svg>Kenapa GEMARI</span>
+          <h2>Perhatian dan pengendalian sering terlihat sama dari luar.</h2>
+          <p>Banyak remaja menganggap perilaku mengontrol sebagai bentuk kasih sayang, padahal hal tersebut dapat menjadi bentuk ketidakadilan gender yang berdampak pada kesehatan mental dan kesejahteraan sosial.</p>
+        </div>
+        <div class="grid grid-3">
+          <div class="card"><div class="icon-badge yellow"><svg><use href="#i-scale"/></svg></div><h3 style="font-size:16px">Kesetaraan Gender</h3><p style="color:var(--ink-soft);font-size:13.5px;margin-top:6px;line-height:1.6">Relasi yang adil memberi ruang yang sama bagi kedua pihak untuk memilih, bersuara, dan berkembang.</p></div>
+          <div class="card"><div class="icon-badge blue"><svg><use href="#i-brain"/></svg></div><h3 style="font-size:16px">Kesehatan Mental</h3><p style="color:var(--ink-soft);font-size:13.5px;margin-top:6px;line-height:1.6">Hubungan yang mengontrol dapat memicu cemas, rendah diri, dan rasa bersalah yang terus-menerus.</p></div>
+          <div class="card"><div class="icon-badge navy"><svg><use href="#i-chat"/></svg></div><h3 style="font-size:16px">Komunikasi Sehat</h3><p style="color:var(--ink-soft);font-size:13.5px;margin-top:6px;line-height:1.6">Mendengarkan dan dimengerti adalah pondasi relasi yang setara, bukan menuntut dan mengatur.</p></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ================= HALAMAN 2 - CEK RELASIMU ================= -->
+    <section class="page" id="page-cek">
+      <div class="section-head">
+        <span class="eyebrow"><svg><use href="#i-target"/></svg>Kuisioner Interaktif</span>
+        <h2>Seberapa Sehat Relasimu?</h2>
+        <p>Jawab pertanyaan berikut untuk mengetahui apakah hubungan yang dijalani sudah sehat dan setara, atau masih terdapat perilaku pengendalian yang perlu diperhatikan. Jawab sejujur mungkin — hasilnya hanya untuk kamu.</p>
+      </div>
+      <div class="quiz-shell">
+        <div class="quiz-progress"><i id="quizProgress" style="width:0%"></i></div>
+        <div id="quizList"></div>
+        <div class="quiz-footer">
+          <span class="quiz-hint" id="quizHint">0 dari 10 pertanyaan terjawab</span>
+          <button class="btn btn-primary" id="btnLihatHasil" onclick="hitungHasil()"><svg><use href="#i-arrow"/></svg>Lihat Hasil</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HALAMAN 3 - HASIL ANALISIS ================= -->
+    <section class="page" id="page-hasil">
+      <div class="section-head">
+        <span class="eyebrow"><svg><use href="#i-shield"/></svg>Dashboard Personal</span>
+        <h2>Hasil Analisis Relasi</h2>
+        <p>Ringkasan ini dibuat dari jawabanmu pada Cek Relasimu. Semakin tinggi persentase, semakin sehat dan setara relasi pada aspek tersebut.</p>
+      </div>
+
+      <div class="result-hero">
+        <div class="donut-wrap">
+          <svg viewBox="0 0 160 160">
+            <circle class="bg" cx="80" cy="80" r="68" fill="none" stroke-width="14"/>
+            <circle class="fg" id="mainDonut" cx="80" cy="80" r="68" fill="none" stroke-width="14" stroke-dasharray="427" stroke-dashoffset="427"/>
+          </svg>
+          <div class="donut-center"><div class="num" id="mainScore">0%</div><span>RELASI SEHAT</span></div>
+        </div>
+        <div>
+          <h3 id="resultTitle">Belum ada data</h3>
+          <p id="resultDesc">Isi dulu kuisioner di halaman "Cek Relasimu" supaya dashboard ini bisa menampilkan hasil analisismu.</p>
+          <span class="result-tag" id="resultTag">Menunggu jawaban</span>
+        </div>
+      </div>
+
+      <div class="grid grid-3" id="catGrid"></div>
+    </section>
+
+    <!-- ================= HALAMAN 4 - PERHATIAN ATAU PENGENDALIAN ================= -->
+    <section class="page" id="page-beda">
+      <div class="section-head">
+        <span class="eyebrow"><svg><use href="#i-scale"/></svg>Bedakan dengan Jelas</span>
+        <h2>Perhatian atau Pengendalian?</h2>
+        <p>Perhatian membuatmu merasa aman dan dipercaya. Pengendalian membuatmu merasa diawasi dan kehilangan kebebasan. Bandingkan contohnya di bawah ini.</p>
+      </div>
+      <div class="vs-table" id="vsTable"></div>
+    </section>
+
+    <!-- ================= HALAMAN 5 - KENALI RED FLAG ================= -->
+    <section class="page" id="page-redflag">
+      <div class="section-head">
+        <span class="eyebrow"><svg><use href="#i-alert"/></svg>Waspada Sejak Dini</span>
+        <h2>Kenali Tanda Hubungan Tidak Sehat</h2>
+        <p>Semakin cepat tanda-tanda ini dikenali, semakin cepat pula langkah perbaikan bisa dilakukan.</p>
+      </div>
+      <div class="grid grid-4" id="flagGrid"></div>
+    </section>
+
+    <!-- ================= HALAMAN 6 - AKADEMI GEMARI ================= -->
+    <section class="page" id="page-akademi">
+      <div class="section-head">
+        <span class="eyebrow"><svg><use href="#i-book"/></svg>Akademi GEMARI</span>
+        <h2>Belajar Membangun Relasi Sehat</h2>
+        <p>Tujuh modul singkat untuk memahami relasi yang sehat dan setara, disusun seperti modul pembelajaran remaja sebaya.</p>
+      </div>
+      <div class="grid grid-2" id="modGrid"></div>
+    </section>
+
+    <!-- ================= HALAMAN 7 - TANTANGAN GEMARI ================= -->
+    <section class="page" id="page-tantangan">
+      <div class="section-head">
+        <span class="eyebrow"><svg><use href="#i-star"/></svg>Gamifikasi</span>
+        <h2>Misi Relasi Sehat</h2>
+        <p>Tandai misi yang sudah kamu lakukan dan kumpulkan poin menuju badge Duta Relasi Sehat.</p>
+      </div>
+      <div class="gami-top">
+        <div class="gami-stat"><div class="num stat" id="gamiPoin">0</div><div class="lbl">Total Poin</div></div>
+        <div class="gami-stat"><div class="num stat" id="gamiSelesai">0/6</div><div class="lbl">Misi Selesai</div></div>
+        <div class="gami-stat"><div class="num stat" id="gamiBadge">Pemula</div><div class="lbl">Level Badge</div></div>
+      </div>
+      <div class="bar" style="margin-bottom:24px;height:12px;"><i id="gamiBar" style="width:0%"></i></div>
+      <div id="missionList"></div>
+    </section>
+
+    <!-- ================= HALAMAN 8 - SOLUSI DAN BANTUAN ================= -->
+    <section class="page" id="page-solusi">
+      <div class="section-head">
+        <span class="eyebrow"><svg><use href="#i-life"/></svg>Langkah Nyata</span>
+        <h2>Apa yang Harus Dilakukan?</h2>
+        <p>Roadmap sederhana untuk mulai membangun relasi yang lebih sehat dan setara, langkah demi langkah.</p>
+      </div>
+      <div class="roadmap" id="roadmapList"></div>
+    </section>
+
+    <!-- ================= HALAMAN 9 - TENTANG GEMARI ================= -->
+    <section class="page" id="page-tentang">
+      <div class="section-head">
+        <span class="eyebrow"><svg><use href="#i-heart"/></svg>Tentang Kami</span>
+        <h2>Tentang GEMARI</h2>
+      </div>
+      <div class="about-hero">
+        <p style="color:var(--ink-soft);font-size:15px;line-height:1.7;max-width:760px">GEMARI merupakan inovasi edukasi remaja yang bertujuan meningkatkan kesadaran tentang kesetaraan gender, hubungan sehat, kesehatan mental, dan pencegahan perilaku pengendalian dalam hubungan remaja.</p>
+        <div class="vm-grid">
+          <div class="vm-card">
+            <h4>Visi</h4>
+            <p style="color:var(--ink-soft);font-size:13.5px;line-height:1.7;margin:0">Mewujudkan remaja yang mampu membangun hubungan sehat, setara, dan saling menghargai.</p>
+          </div>
+          <div class="vm-card">
+            <h4>Misi</h4>
+            <ul>
+              <li>Meningkatkan literasi remaja mengenai hubungan sehat.</li>
+              <li>Membantu remaja mengenali perilaku pengendalian.</li>
+              <li>Menumbuhkan kesadaran tentang kesetaraan gender.</li>
+              <li>Mendukung kesehatan mental dan kesejahteraan sosial remaja.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="dev-card">
+          <div class="dot"><svg><use href="#i-school"/></svg></div>
+          <div>
+            <strong>Pengembang: PMR WIRA SMA Negeri 2 Magelang</strong>
+            <p>GEMARI merupakan inovasi edukasi yang dikembangkan oleh PMR WIRA SMA Negeri 2 Magelang sebagai upaya meningkatkan kesadaran remaja mengenai kesetaraan gender, hubungan sehat, kesehatan mental, dan pencegahan perilaku pengendalian dalam hubungan remaja.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="display" style="color:#fff">GEMARI</div>
+        <p>Gerakan Remaja Mengenali Relasi Sehat dan Setara — platform edukasi untuk membantu remaja membangun hubungan yang sehat, adil, dan saling menghargai.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <strong>Jelajahi</strong>
+          <button onclick="showPage('cek')">Cek Relasimu</button>
+          <button onclick="showPage('redflag')">Kenali Red Flag</button>
+          <button onclick="showPage('akademi')">Akademi GEMARI</button>
+        </div>
+        <div class="footer-col">
+          <strong>Dukungan</strong>
+          <button onclick="showPage('solusi')">Solusi &amp; Bantuan</button>
+          <button onclick="showPage('tentang')">Tentang GEMARI</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">GEMARI – Gerakan Remaja Mengenali Relasi Sehat dan Setara · Dipersembahkan oleh PMR WIRA SMA Negeri 2 Magelang</div>
+  </footer>
+</div>
+
+<script>
+/* ---------------- navigation ---------------- */
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('.pillnav button').forEach(b=>b.classList.toggle('active', b.dataset.page===id));
+  document.getElementById('pillnav').classList.remove('open');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+document.querySelectorAll('.pillnav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.getElementById('menuToggle').addEventListener('click',()=>document.getElementById('pillnav').classList.toggle('open'));
+
+/* ---------------- scroll reveal ---------------- */
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('show'); });
+},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ---------------- Halaman 2 & 3: Kuisioner ---------------- */
+const questions = [
+  {q:"Apakah pasangan sering meminta akses akun media sosialmu?", cat:"privasi", rev:false},
+  {q:"Apakah pasangan meminta mengetahui seluruh aktivitasmu setiap saat?", cat:"kepercayaan", rev:false},
+  {q:"Apakah pasangan membatasi pergaulanmu dengan teman tertentu?", cat:"sosial", rev:false},
+  {q:"Apakah pasangan sering menentukan keputusan yang seharusnya menjadi hakmu?", cat:"keputusan", rev:false},
+  {q:"Apakah pasangan membuatmu merasa bersalah saat ingin memiliki waktu sendiri?", cat:"komunikasi", rev:false},
+  {q:"Apakah pasangan sering memantau aktivitas media sosialmu?", cat:"privasi", rev:false},
+  {q:"Apakah pasangan melarangmu mengikuti kegiatan tertentu?", cat:"sosial", rev:false},
+  {q:"Apakah pasangan sering menuntut balasan pesan secara cepat?", cat:"kepercayaan", rev:false},
+  {q:"Apakah pasangan menghargai pendapatmu saat terjadi perbedaan?", cat:"komunikasi", rev:true},
+  {q:"Apakah kamu merasa bebas menjadi dirimu sendiri dalam hubungan tersebut?", cat:"keputusan", rev:true},
+];
+const catLabel = {privasi:"Privasi Digital", sosial:"Kebebasan Sosial", keputusan:"Pengambilan Keputusan", kepercayaan:"Kepercayaan", komunikasi:"Komunikasi"};
+const answers = new Array(questions.length).fill(null);
+
+function renderQuiz(){
+  const list = document.getElementById('quizList');
+  list.innerHTML = questions.map((item,i)=>`
+    <div class="q-item">
+      <div class="q-num">PERTANYAAN ${i+1} / ${questions.length}</div>
+      <p>${item.q}</p>
+      <div class="opt-row">
+        ${["Ya","Kadang-kadang","Tidak"].map(opt=>`
+          <input type="radio" name="q${i}" id="q${i}-${opt}" value="${opt}" onchange="setAnswer(${i},'${opt}')">
+          <label for="q${i}-${opt}">${opt}</label>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+function setAnswer(i,val){
+  answers[i]=val;
+  const answered = answers.filter(a=>a!==null).length;
+  document.getElementById('quizHint').textContent = `${answered} dari ${questions.length} pertanyaan terjawab`;
+  document.getElementById('quizProgress').style.width = (answered/questions.length*100)+'%';
+}
+renderQuiz();
+
+function scoreFor(val, rev){
+  if(!rev){ return val==="Tidak"?100 : val==="Kadang-kadang"?50 : 0; }
+  return val==="Ya"?100 : val==="Kadang-kadang"?50 : 0;
+}
+
+function hitungHasil(){
+  if(answers.some(a=>a===null)){
+    alert('Yuk lengkapi dulu semua jawabannya supaya hasil analisismu akurat 🙂');
+    return;
+  }
+  const catScores = {};
+  const catCount = {};
+  let totalScore = 0;
+  questions.forEach((item,i)=>{
+    const s = scoreFor(answers[i], item.rev);
+    totalScore += s;
+    catScores[item.cat] = (catScores[item.cat]||0) + s;
+    catCount[item.cat] = (catCount[item.cat]||0) + 1;
+  });
+  Object.keys(catScores).forEach(c=> catScores[c] = Math.round(catScores[c]/catCount[c]));
+  const overall = Math.round(totalScore/questions.length);
+  const keys = Object.keys(catScores);
+  const keseimbangan = Math.round(keys.reduce((a,c)=>a+catScores[c],0)/keys.length);
+
+  renderHasil(overall, catScores, keseimbangan);
+  showPage('hasil');
+}
+
+function renderHasil(overall, catScores, keseimbangan){
+  const circ = 2*Math.PI*68;
+  const donut = document.getElementById('mainDonut');
+  donut.setAttribute('stroke-dasharray', circ);
+  setTimeout(()=>{ donut.style.strokeDashoffset = circ - (circ*overall/100); },100);
+  document.getElementById('mainScore').textContent = overall+'%';
+
+  let title, desc, tag;
+  if(overall>=75){ title="Relasi Sehat"; desc="Hubungan yang sehat dibangun atas dasar kepercayaan, komunikasi, dan penghargaan terhadap batasan pribadi. Tetap pertahankan aspek yang sudah baik dan perbaiki area yang masih memerlukan perhatian."; tag="Relasi tergolong sehat"; }
+  else if(overall>=45){ title="Perlu Diperhatikan"; desc="Ada beberapa aspek relasimu yang cukup baik, namun juga ditemukan pola yang perlu diwaspadai. Cobalah komunikasikan hal ini secara terbuka dengan pasanganmu."; tag="Beberapa tanda perlu diwaspadai"; }
+  else { title="Waspada Perilaku Pengendalian"; desc="Terdapat beberapa tanda perilaku pengendalian yang perlu diwaspadai. Mengenali masalah sejak dini merupakan langkah awal untuk membangun hubungan yang lebih sehat dan setara."; tag="Segera cari dukungan"; }
+  document.getElementById('resultTitle').textContent = title;
+  document.getElementById('resultDesc').textContent = desc;
+  document.getElementById('resultTag').textContent = tag;
+
+  const allCats = {...catScores, keseimbangan};
+  const order = ["privasi","sosial","keputusan","kepercayaan","komunikasi","keseimbangan"];
+  const grid = document.getElementById('catGrid');
+  grid.innerHTML = order.map(c=>{
+    const label = c==="keseimbangan" ? "Keseimbangan Relasi" : catLabel[c];
+    const val = allCats[c];
+    return `<div class="cat-card reveal show">
+      <div class="top"><strong>${label}</strong><span class="num">${val}%</span></div>
+      <div class="bar"><i style="width:${val}%"></i></div>
+    </div>`;
+  }).join('');
+}
+
+/* ---------------- Halaman 4: Perhatian vs Pengendalian ---------------- */
+const vsData = [
+  ["Mengingatkan makan","Memaksa mengikuti semua keinginannya"],
+  ["Memberi saran","Mengatur seluruh keputusan"],
+  ["Percaya","Meminta password akun"],
+  ["Menghargai privasi","Memantau aktivitas secara berlebihan"],
+  ["Mendukung pergaulan","Membatasi teman"],
+  ["Menghormati pilihan","Memaksa mengikuti kehendak pasangan"],
+];
+document.getElementById('vsTable').innerHTML = vsData.map(([good,bad])=>`
+  <div class="vs-row">
+    <div class="vs-cell good"><svg><use href="#i-check" stroke="#0E7A52"/></svg>${good}</div>
+    <div class="vs-mid"><div class="vs-badge">VS</div></div>
+    <div class="vs-cell bad"><svg><use href="#i-x" stroke="#C43D3D"/></svg>${bad}</div>
+  </div>
+`).join('');
+
+/* ---------------- Halaman 5: Red Flag ---------------- */
+const flags = [
+  {icon:"i-lock", title:"Posesif Berlebihan", desc:"Selalu ingin tahu keberadaan dan setiap aktivitasmu tanpa alasan yang jelas.", impact:"Menimbulkan rasa terkekang dan cemas."},
+  {icon:"i-users", title:"Mengontrol Media Sosial", desc:"Meminta password, memantau chat, atau melarang interaksi dengan orang tertentu.", impact:"Mengikis privasi dan kepercayaan diri."},
+  {icon:"i-scale", title:"Membatasi Pergaulan", desc:"Melarang bertemu teman atau keluarga tanpa alasan yang masuk akal.", impact:"Mengisolasi dari dukungan sosial."},
+  {icon:"i-brain", title:"Manipulasi Emosional", desc:"Membuatmu merasa bersalah atau bertanggung jawab atas perasaan pasangan.", impact:"Menurunkan kepercayaan diri secara bertahap."},
+  {icon:"i-alert", title:"Mengancam / Menakut-nakuti", desc:"Menggunakan ancaman untuk membuatmu menuruti keinginannya.", impact:"Menimbulkan rasa takut dan tidak aman."},
+  {icon:"i-heart", title:"Membuat Merasa Bersalah", desc:"Menyalahkanmu atas hal-hal yang sebenarnya bukan tanggung jawabmu.", impact:"Memicu kecemasan dan keraguan diri."},
+  {icon:"i-target", title:"Mengontrol Keputusan Pribadi", desc:"Ikut campur dalam pilihan yang seharusnya menjadi hakmu sendiri.", impact:"Mengurangi kemandirian dan rasa percaya diri."},
+  {icon:"i-shield", title:"Menghilangkan Kebebasan", desc:"Membuatmu merasa tidak bisa lagi menjadi diri sendiri.", impact:"Berdampak pada kesehatan mental jangka panjang."},
+];
+document.getElementById('flagGrid').innerHTML = flags.map(f=>`
+  <div class="flag-card reveal show">
+    <div class="icon-badge coral"><svg><use href="#${f.icon}"/></svg></div>
+    <h4>${f.title}</h4>
+    <p>${f.desc}</p>
+    <span class="flag-impact">${f.impact}</span>
+  </div>
+`).join('');
+
+/* ---------------- Halaman 6: Akademi ---------------- */
+const modules = [
+  {t:"Kesetaraan Gender", d:"Memahami hak dan peran yang setara antara laki-laki dan perempuan dalam sebuah hubungan.", i:"i-scale"},
+  {t:"Batasan Pribadi (Personal Boundaries)", d:"Belajar menetapkan dan menghormati batasan diri sendiri maupun orang lain.", i:"i-shield"},
+  {t:"Komunikasi Sehat", d:"Menyampaikan perasaan dan kebutuhan secara terbuka tanpa menyakiti pasangan.", i:"i-chat"},
+  {t:"Menghargai Privasi", d:"Memahami pentingnya ruang pribadi sebagai bagian dari rasa saling percaya.", i:"i-lock"},
+  {t:"Mengelola Konflik", d:"Menyelesaikan perbedaan pendapat dengan kepala dingin dan solusi bersama.", i:"i-users"},
+  {t:"Kesehatan Mental Remaja", d:"Mengenali dampak relasi terhadap kondisi emosional dan psikologis remaja.", i:"i-brain"},
+  {t:"Hubungan yang Setara dan Saling Menghargai", d:"Merangkum seluruh nilai GEMARI dalam praktik hubungan sehari-hari.", i:"i-heart"},
+];
+document.getElementById('modGrid').innerHTML = modules.map((m,i)=>`
+  <div class="mod-card reveal show">
+    <div class="mod-num">${String(i+1).padStart(2,'0')}</div>
+    <div>
+      <div class="icon-badge blue" style="margin-bottom:8px;width:36px;height:36px;"><svg style="width:18px;height:18px"><use href="#${m.i}"/></svg></div>
+      <h4>${m.t}</h4>
+      <p>${m.d}</p>
+    </div>
+  </div>
+`).join('');
+
+/* ---------------- Halaman 7: Tantangan / Gamifikasi ---------------- */
+const missions = [
+  {t:"Menghormati Privasi Orang Lain", d:"Tidak memeriksa ponsel atau akun media sosial pasangan tanpa izin.", pts:20},
+  {t:"Mendengarkan Tanpa Menghakimi", d:"Mendengarkan cerita temanmu sampai selesai sebelum memberi tanggapan.", pts:15},
+  {t:"Menghargai Perbedaan Pendapat", d:"Menerima ketika pasangan atau temanmu memiliki pandangan yang berbeda.", pts:15},
+  {t:"Memberi Ruang untuk Berkembang", d:"Mendukung minat dan kegiatan pasangan meski berbeda denganmu.", pts:20},
+  {t:"Menolak Stereotip Gender", d:"Tidak membatasi peran seseorang hanya karena jenis kelaminnya.", pts:15},
+  {t:"Berkomunikasi Secara Asertif", d:"Menyampaikan perasaan dengan jujur namun tetap menghargai lawan bicara.", pts:15},
+];
+let missionState = missions.map(()=>false);
+
+function renderMissions(){
+  document.getElementById('missionList').innerHTML = missions.map((m,i)=>`
+    <div class="mission ${missionState[i]?'done':''}" onclick="toggleMission(${i})">
+      <div class="m-check"><svg><use href="#i-check"/></svg></div>
+      <div class="m-text"><strong>${m.t}</strong><span>${m.d}</span></div>
+      <div class="m-pts">+${m.pts} poin</div>
+    </div>
+  `).join('');
+  updateGamiStats();
+}
+function toggleMission(i){
+  missionState[i] = !missionState[i];
+  renderMissions();
+}
+function updateGamiStats(){
+  const done = missionState.filter(Boolean).length;
+  const poin = missions.reduce((sum,m,i)=> sum + (missionState[i]?m.pts:0), 0);
+  document.getElementById('gamiPoin').textContent = poin;
+  document.getElementById('gamiSelesai').textContent = `${done}/${missions.length}`;
+  document.getElementById('gamiBar').style.width = (done/missions.length*100)+'%';
+  let badge = "Pemula";
+  if(done>=6) badge="Duta Relasi Sehat";
+  else if(done>=4) badge="Penggerak";
+  else if(done>=2) badge="Pembelajar";
+  document.getElementById('gamiBadge').textContent = badge;
+}
+renderMissions();
+
+/* ---------------- Halaman 8: Solusi & Bantuan ---------------- */
+const roadmap = [
+  {t:"Mengenali tanda hubungan tidak sehat.", d:"Pelajari perbedaan perhatian dan pengendalian lewat halaman Red Flag dan Perhatian vs Pengendalian."},
+  {t:"Memahami hak dan batasan diri.", d:"Setiap orang berhak atas privasi, waktu pribadi, dan keputusannya sendiri."},
+  {t:"Berkomunikasi secara sehat.", d:"Sampaikan perasaanmu secara jujur dan terbuka kepada pasangan."},
+  {t:"Menetapkan batasan yang jelas.", d:"Jelaskan hal-hal yang membuatmu tidak nyaman dan mengapa itu penting bagimu."},
+  {t:"Mencari dukungan dari teman sebaya.", d:"Berbagi cerita dengan teman yang dipercaya bisa membantu memberi perspektif baru."},
+  {t:"Berkonsultasi dengan guru BK atau konselor.", d:"Jangan ragu meminta bantuan profesional di sekolah jika situasinya berat."},
+  {t:"Membangun kembali hubungan yang sehat dan setara.", d:"Terapkan nilai kesetaraan dan saling menghargai dalam relasi ke depannya."},
+];
+document.getElementById('roadmapList').innerHTML = roadmap.map((r,i)=>`
+  <div class="road-step" data-n="${i+1}">
+    <h4>${r.t}</h4>
+    <p>${r.d}</p>
+  </div>
+`).join('');
+</script>
+</body>
+</html>
